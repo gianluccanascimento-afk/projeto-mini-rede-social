@@ -1,0 +1,198 @@
+:root {
+    --black: #050505;
+    --card-dark: #0f0f0f;
+    --rgb-gradient: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    color: white;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Barra RGB Animada no Topo */
+.rgb-line-top {
+    height: 4px;
+    background: var(--rgb-gradient);
+    background-size: 400%;
+    animation: rgb-move 10s linear infinite;
+}
+
+header {
+    background: rgba(0,0,0,0.95);
+    padding: 15px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-rgb {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+.logo-rgb span { color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+
+/* Grid Principal */
+.main-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Cards com Efeito RGB nas Bordas */
+.rgb-card {
+    position: relative;
+    background: var(--card-dark);
+    border-radius: 15px;
+    padding: 2px; /* Espessura da borda led */
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.rgb-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: var(--rgb-gradient);
+    background-size: 400%;
+    animation: rgb-move 12s linear infinite;
+}
+
+.card-inner {
+    position: relative;
+    background: var(--card-dark);
+    border-radius: 13px;
+    padding: 20px;
+    z-index: 2;
+}
+
+/* Sidebar Estilo Glass */
+.glass-card {
+    background: #0f0f0f;
+    border: 1px solid #222;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.avatar-wrapper img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-bottom: 10px;
+}
+
+.rank-text {
+    color: #00ff88;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* XP Bar */
+.xp-bar {
+    background: #222;
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.xp-progress {
+    width: 70%;
+    height: 100%;
+    background: var(--rgb-gradient);
+    background-size: 400%;
+    animation: rgb-move 10s linear infinite;
+}
+
+/* Post Styling */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.post-header img { width: 40px; border-radius: 50%; }
+
+.post-media {
+    background: #050505;
+    height: 200px;
+    margin: 15px 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222;
+}
+
+/* Botões */
+.action-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    color: #fff;
+    border-color: #555;
+}
+
+.btn-rgb {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Animações */
+@keyframes rgb-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.pulse-online {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #00ff88;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ff88;
+    margin-right: 5px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+}
